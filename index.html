@@ -2,10 +2,13 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <title>Alfadli Rahmat Putra</title>
+    <title>Alfadli Rahmat Putra | Web Developer & ML Enthusiast</title>
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
-    <meta content="" name="keywords" />
-    <meta content="" name="description" />
+    <meta content="web developer, machine learning, portfolio, Laravel, Next.js, Python, Alfadli Rahmat Putra" name="keywords" />
+    <meta content="Portfolio of Alfadli Rahmat Putra - Junior Web Developer & Machine Learning Enthusiast based in Indonesia. Specializing in Laravel, Next.js, Python, and IoT solutions." name="description" />
+    <meta property="og:title" content="Alfadli Rahmat Putra - Web Developer & ML Enthusiast" />
+    <meta property="og:description" content="Building web-based solutions and machine learning applications. ERP, LMS, crowdfunding, and computer vision projects." />
+    <meta property="og:type" content="website" />
 
     <!-- Favicons -->
     <link href="img/favicon.png" rel="icon" />
@@ -15,14 +18,16 @@
     <link href="lib/bootstrap/css/bootstrap.min.css" rel="stylesheet" />
 
     <!-- Libraries CSS Files -->
-    <link href="lib/font-awesome/css/font-awesome.min.css" rel="stylesheet" />
+    <link href="lib/remixicon/remixicon.css" rel="stylesheet" />
     <link href="lib/animate/animate.min.css" rel="stylesheet" />
-    <link href="lib/ionicons/css/ionicons.min.css" rel="stylesheet" />
     <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet" />
     <link href="lib/lightbox/css/lightbox.min.css" rel="stylesheet" />
 
     <!-- Main Stylesheet File -->
     <link href="css/style-purple.css" rel="stylesheet" />
+
+    <!-- Custom Enhancements -->
+    <link href="css/enhancements.css" rel="stylesheet" />
 
     <!-- =======================================================
     Theme Name: DevFolio
@@ -40,6 +45,9 @@
     >
       <div class="container">
         <a class="navbar-brand js-scroll" href="#page-top">PORTFOLIO</a>
+        <button class="dark-mode-toggle" id="darkModeToggle" title="Toggle Dark Mode">
+          <i class="ri-moon-line" id="darkModeIcon"></i>
+        </button>
         <button
           class="navbar-toggler collapsed"
           type="button"
@@ -65,12 +73,12 @@
               <a class="nav-link js-scroll" href="#about">About</a>
             </li>
             <li class="nav-item">
-              <a class="nav-link js-scroll" href="#service">Services</a>
+              <a class="nav-link js-scroll" href="#service">What I Do</a>
             </li>
             <li class="nav-item">
               <a class="nav-link js-scroll" href="#work">Work</a>
             </li>
-<li class="nav-item">
+            <li class="nav-item">
               <a class="nav-link js-scroll" href="#contact">Contact</a>
             </li>
           </ul>
@@ -86,21 +94,34 @@
       style="background-image: url(img/intro-bg.jpg)"
     >
       <div class="overlay-itro"></div>
+      <div class="hero-particles" id="heroParticles"></div>
       <div class="intro-content display-table">
         <div class="table-cell">
           <div class="container">
-            <!--<p class="display-6 color-d">Hello, world!</p>-->
-            <h1 class="intro-title mb-4">I am Alfadli Rahmat Putra</h1>
-            <p class="intro-subtitle">
-              <span class="text-slider-items">Junior Web Developer,Machine Learning Enthusiast</span
+            <p class="intro-greeting reveal-fade">Hello, I'm</p>
+            <h1 class="intro-title mb-4 reveal-fade reveal-delay-1">Alfadli Rahmat Putra</h1>
+            <p class="intro-subtitle reveal-fade reveal-delay-2">
+              <span class="text-slider-items">Junior Web Developer,Machine Learning Enthusiast,IT Automation</span
               ><strong class="text-slider"></strong>
             </p>
-            <!-- <p class="pt-3"><a class="btn btn-primary btn js-scroll px-4" href="#about" role="button">Learn More</a></p> -->
+            <p class="pt-3 reveal-fade reveal-delay-3">
+              <a class="btn-hero js-scroll px-4" href="#about" role="button">Explore My Work</a>
+              <a class="btn-hero-outline js-scroll px-4 ml-3" href="#contact" role="button">Get In Touch</a>
+            </p>
           </div>
         </div>
       </div>
+      <div class="scroll-indicator">
+        <span></span>
+      </div>
     </div>
     <!--/ Intro Skew End /-->
+
+    <div class="wave-divider">
+      <svg viewBox="0 0 1440 100" preserveAspectRatio="none">
+        <path class="wave-path" d="M0,60 C360,120 720,0 1440,60 L1440,100 L0,100 Z" fill="#f8fafc"/>
+      </svg>
+    </div>
 
     <section id="about" class="about-mf sect-pt4 route">
       <div class="container">
@@ -111,7 +132,7 @@
                 <div class="col-md-6">
                   <div class="row">
                     <div class="col-sm-6 col-md-5">
-                      <div class="about-img">
+                      <div class="about-img scroll-reveal">
                         <img
                           src="img/profile.jpg"
                           class="img-fluid rounded b-shadow-a"
@@ -121,26 +142,53 @@
                     </div>
                     <div class="col-sm-6 col-md-7">
                       <div class="about-info">
-                        <p>
-                          <span class="title-s">Name : </span>
-                          <span>Alfadli Rahmat Putra</span>
-                        </p>
-                        <p>
-                          <span class="title-s">Profile : </span>
-                          <span>Junior Web Developer</span>
-                        </p>
-                        <p>
-                          <span class="title-s">Email : </span>
-                          <span>alfadlirputra@gmail.com</span>
-                        </p>
-                        <p>
-                          <span class="title-s">Phone : </span>
-                          <span>+62 812-7193-112</span>
-                        </p>
+                        <div class="info-item">
+                          <span class="info-icon"><i class="ri-user-line"></i></span>
+                          <div>
+                            <span class="info-label">Name</span>
+                            <span class="info-value">Alfadli Rahmat Putra</span>
+                          </div>
+                        </div>
+                        <div class="info-item">
+                          <span class="info-icon"><i class="ri-code-s-slash-line"></i></span>
+                          <div>
+                            <span class="info-label">Profile</span>
+                            <span class="info-value">Junior Web Developer</span>
+                          </div>
+                        </div>
+                        <div class="info-item">
+                          <span class="info-icon"><i class="ri-mail-line"></i></span>
+                          <div>
+                            <span class="info-label">Email</span>
+                            <span class="info-value">alfadlirputra@gmail.com</span>
+                          </div>
+                        </div>
+                        <div class="info-item">
+                          <span class="info-icon"><i class="ri-phone-line"></i></span>
+                          <div>
+                            <span class="info-label">Phone</span>
+                            <span class="info-value">+62 812-7193-112</span>
+                          </div>
+                        </div>
                       </div>
                     </div>
                   </div>
-                  <div class="skill-mf">
+                  <div class="tech-stack-section">
+                    <p class="title-s">Tech Stack</p>
+                    <div class="tech-tags">
+                      <span class="tech-tag">Laravel</span>
+                      <span class="tech-tag">Next.js</span>
+                      <span class="tech-tag">Astro</span>
+                      <span class="tech-tag">Python</span>
+                      <span class="tech-tag">PostgreSQL</span>
+                      <span class="tech-tag">MySQL</span>
+                      <span class="tech-tag">Prisma</span>
+                      <span class="tech-tag">TensorFlow</span>
+                      <span class="tech-tag">YOLO</span>
+                      <span class="tech-tag">Streamlit</span>
+                    </div>
+                  </div>
+                  <div class="skill-mf mt-3">
                     <p class="title-s">License Badges</p>
                     <div class="row text-center">
                       <div class="col-4">
@@ -192,26 +240,24 @@
                   </div>
                 </div>
                 <div class="col-md-6">
-                  <div class="about-me pt-4 pt-md-0">
+                  <div class="about-me pt-4 pt-md-0 scroll-reveal">
                     <div class="title-box-2">
                       <h5 class="title-left">About me</h5>
                     </div>
                     <p class="lead">
-                      I work primarily as a web developer, building and
-                      implementing systems such as ERP modules, company profile
-                      websites, accounting information systems, and LMS
-                      platforms. Most of my work involves translating real
-                      operational needs into web-based solutions that are
-                      stable, clear in function, and practical to use in daily
-                      workflows.
+                      I'm a web developer who turns operational needs into
+                      practical web-based solutions &mdash; from ERP modules and
+                      LMS platforms to company profiles and accounting systems.
+                      I focus on building things that are stable, functional,
+                      and actually useful in day-to-day workflows.
                     </p>
                     <p class="lead">
-                      Alongside project work, I have formal training in Python,
-                      Excel, and project management, which supports how I
-                      approach problem-solving, data handling, and delivery
-                      planning. I use these foundations to learn new tools as
-                      needed, understand requirements more clearly, and work
-                      through projects in a structured and realistic way.
+                      With formal training in Python, Excel, and project
+                      management through Bangkit Academy (by Google, GoTo &amp;
+                      Traveloka), I bring a structured approach to
+                      problem-solving and delivery. I pick up new tools quickly
+                      and work through projects with clarity and realistic
+                      planning.
                     </p>
                   </div>
                 </div>
@@ -228,56 +274,56 @@
         <div class="row">
           <div class="col-sm-12">
             <div class="title-box text-center">
-              <h3 class="title-a">Services</h3>
+              <h3 class="title-a">What I Do</h3>
               <p class="subtitle-a">
-                Providing solutions through code, data, and automation.
+                Skills and expertise I bring to every project.
               </p>
               <div class="line-mf"></div>
             </div>
           </div>
         </div>
         <div class="row">
-          <div class="col-md-6">
+          <div class="col-md-4 scroll-reveal">
             <div class="service-box">
               <div class="service-ico">
-                <span class="ico-circle"><i class="ion-code-working"></i></span>
+                <span class="ico-circle"><i class="ri-code-s-slash-line"></i></span>
               </div>
               <div class="service-content">
                 <h2 class="s-title">Web Development</h2>
                 <p class="s-description text-center">
-                  Building web applications using Laravel, Next.js, and Astro
-                  with MySQL/PostgreSQL databases and Prisma ORM. From ERP
-                  modules to company profiles and LMS platforms.
+                  Full-stack web apps with Laravel, Next.js, and Astro.
+                  From ERP systems and LMS platforms to company profiles
+                  &mdash; powered by PostgreSQL and Prisma.
                 </p>
               </div>
             </div>
           </div>
-          <div class="col-md-6">
+          <div class="col-md-4 scroll-reveal">
             <div class="service-box">
               <div class="service-ico">
-                <span class="ico-circle"><i class="ion-stats-bars"></i></span>
+                <span class="ico-circle"><i class="ri-brain-line"></i></span>
               </div>
               <div class="service-content">
                 <h2 class="s-title">Machine Learning Development</h2>
                 <p class="s-description text-center">
-                  Applying machine learning workflows including data
-                  preparation, model building, and evaluation. Trained through
-                  Bangkit Academy by Google, GoTo &amp; Traveloka.
+                  End-to-end ML workflows: data prep, model training, and
+                  deployment. Experienced with computer vision (YOLO) and
+                  NLP through Bangkit Academy.
                 </p>
               </div>
             </div>
           </div>
-          <div class="col-md-6 mx-auto">
+          <div class="col-md-4 scroll-reveal">
             <div class="service-box">
               <div class="service-ico">
-                <span class="ico-circle"><i class="ion-monitor"></i></span>
+                <span class="ico-circle"><i class="ri-terminal-box-line"></i></span>
               </div>
               <div class="service-content">
                 <h2 class="s-title">IT Automation</h2>
                 <p class="s-description text-center">
-                  Automating repetitive tasks and workflows using Python and
-                  scripting tools. Streamlining processes to improve efficiency
-                  and reduce manual work.
+                  Scripting and automation with Python to eliminate
+                  repetitive tasks, streamline workflows, and boost
+                  operational efficiency.
                 </p>
               </div>
             </div>
@@ -287,64 +333,37 @@
     </section>
     <!--/ Section Services End /-->
 
-    <!-- <div
-      class="section-counter paralax-mf bg-image"
-      style="background-image: url(img/counters-bg.jpg)"
-    >
-      <div class="overlay-mf"></div>
+    <!--/ Stats Banner /-->
+    <div class="stats-banner">
       <div class="container">
         <div class="row">
-          <div class="col-sm-3 col-lg-3">
-            <div class="counter-box">
-              <div class="counter-ico">
-                <span class="ico-circle"
-                  ><i class="ion-checkmark-round"></i
-                ></span>
-              </div>
-              <div class="counter-num">
-                <p class="counter">450</p>
-                <span class="counter-text">WORKS COMPLETED</span>
-              </div>
+          <div class="col-6 col-md-3 scroll-reveal">
+            <div class="stat-item">
+              <span class="stat-number" data-count="6">0</span><span class="stat-plus">+</span>
+              <span class="stat-label">Projects Completed</span>
             </div>
           </div>
-          <div class="col-sm-3 col-lg-3">
-            <div class="counter-box pt-4 pt-md-0">
-              <div class="counter-ico">
-                <span class="ico-circle"
-                  ><i class="ion-ios-calendar-outline"></i
-                ></span>
-              </div>
-              <div class="counter-num">
-                <p class="counter">15</p>
-                <span class="counter-text">YEARS OF EXPERIENCE</span>
-              </div>
+          <div class="col-6 col-md-3 scroll-reveal">
+            <div class="stat-item">
+              <span class="stat-number" data-count="4">0</span><span class="stat-plus">+</span>
+              <span class="stat-label">Certifications</span>
             </div>
           </div>
-          <div class="col-sm-3 col-lg-3">
-            <div class="counter-box pt-4 pt-md-0">
-              <div class="counter-ico">
-                <span class="ico-circle"><i class="ion-ios-people"></i></span>
-              </div>
-              <div class="counter-num">
-                <p class="counter">550</p>
-                <span class="counter-text">TOTAL CLIENTS</span>
-              </div>
+          <div class="col-6 col-md-3 scroll-reveal">
+            <div class="stat-item">
+              <span class="stat-number" data-count="10">0</span><span class="stat-plus">+</span>
+              <span class="stat-label">Technologies</span>
             </div>
           </div>
-          <div class="col-sm-3 col-lg-3">
-            <div class="counter-box pt-4 pt-md-0">
-              <div class="counter-ico">
-                <span class="ico-circle"><i class="ion-ribbon-a"></i></span>
-              </div>
-              <div class="counter-num">
-                <p class="counter">36</p>
-                <span class="counter-text">AWARD WON</span>
-              </div>
+          <div class="col-6 col-md-3 scroll-reveal">
+            <div class="stat-item">
+              <span class="stat-number" data-count="2">0</span><span class="stat-plus">+</span>
+              <span class="stat-label">Years Learning</span>
             </div>
           </div>
         </div>
       </div>
-    </div> -->
+    </div>
 
     <!--/ Section Portfolio Star /-->
     <section id="work" class="portfolio-mf sect-pt4 route">
@@ -354,19 +373,30 @@
             <div class="title-box text-center">
               <h3 class="title-a">Portfolio</h3>
               <p class="subtitle-a">
-                A collection of projects I have worked on.
+                Selected projects I've built and contributed to.
               </p>
               <div class="line-mf"></div>
             </div>
           </div>
         </div>
-        <div class="row">
+        <div class="portfolio-filters text-center mb-4 scroll-reveal">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="web">Web Development</button>
+          <button class="filter-btn" data-filter="ml">Machine Learning</button>
+        </div>
+        <div class="row" id="portfolioGrid">
           <!-- ERP Cinnamon -->
-          <div class="col-md-4">
+          <div class="col-md-4 scroll-reveal portfolio-item" data-category="web">
             <div class="work-box">
               <a href="img/portfolio/erp-cinnamon-1.png" data-lightbox="gallery-erp" data-title="ERP Cinnamon - Sistem ERP untuk PT Aurora Mitra Perkasa: modul POS, pencatatan produksi, arus kas, penggajian, dan operasional bisnis. Dibangun menggunakan Next.js, Prisma, dan PostgreSQL.">
                 <div class="work-img">
                   <img src="img/portfolio/erp-cinnamon-1.png" alt="" class="img-fluid" />
+                  <div class="work-overlay">
+                    <div class="work-overlay-content">
+                      <i class="ri-eye-line"></i>
+                      <p>Lihat Detail</p>
+                    </div>
+                  </div>
                 </div>
                 <div class="work-content">
                   <div class="row">
@@ -376,10 +406,13 @@
                         <span class="w-ctegory">Web Development</span> /
                         <span class="w-date">2025</span>
                       </div>
+                      <div class="work-tech-tags">
+                        <span>Next.js</span><span>Prisma</span><span>PostgreSQL</span>
+                      </div>
                     </div>
                     <div class="col-sm-4">
                       <div class="w-like">
-                        <span class="ion-ios-plus-outline"></span>
+                        <span class="ri-arrow-right-up-line"></span>
                       </div>
                     </div>
                   </div>
@@ -391,11 +424,17 @@
             </div>
           </div>
           <!-- LMS Platform -->
-          <div class="col-md-4">
+          <div class="col-md-4 scroll-reveal portfolio-item" data-category="web">
             <div class="work-box">
               <a href="img/portfolio/lms-1.png" data-lightbox="gallery-lms" data-title="LMS Prakarsa Group Nusantara - Platform LMS dengan fitur pembelian kelas, manajemen kelas, ujian, rapor, dan sertifikat. Dibangun menggunakan Next.js, Prisma, dan PostgreSQL.">
                 <div class="work-img">
                   <img src="img/portfolio/lms-1.png" alt="" class="img-fluid" />
+                  <div class="work-overlay">
+                    <div class="work-overlay-content">
+                      <i class="ri-eye-line"></i>
+                      <p>Lihat Detail</p>
+                    </div>
+                  </div>
                 </div>
                 <div class="work-content">
                   <div class="row">
@@ -405,10 +444,13 @@
                         <span class="w-ctegory">Web Development</span> /
                         <span class="w-date">2025</span>
                       </div>
+                      <div class="work-tech-tags">
+                        <span>Next.js</span><span>Prisma</span><span>PostgreSQL</span>
+                      </div>
                     </div>
                     <div class="col-sm-4">
                       <div class="w-like">
-                        <span class="ion-ios-plus-outline"></span>
+                        <span class="ri-arrow-right-up-line"></span>
                       </div>
                     </div>
                   </div>
@@ -420,11 +462,17 @@
             </div>
           </div>
           <!-- Pesona Kebaikan -->
-          <div class="col-md-4">
+          <div class="col-md-4 scroll-reveal portfolio-item" data-category="web">
             <div class="work-box">
               <a href="img/portfolio/pesona-kebaikan-1.png" data-lightbox="gallery-pesona" data-title="Pesona Kebaikan - Aplikasi crowdfunding / galang dana online dengan integrasi pembayaran Midtrans. Dibangun menggunakan Next.js, Prisma, dan PostgreSQL.">
                 <div class="work-img">
                   <img src="img/portfolio/pesona-kebaikan-1.png" alt="" class="img-fluid" />
+                  <div class="work-overlay">
+                    <div class="work-overlay-content">
+                      <i class="ri-eye-line"></i>
+                      <p>Lihat Detail</p>
+                    </div>
+                  </div>
                 </div>
                 <div class="work-content">
                   <div class="row">
@@ -434,10 +482,13 @@
                         <span class="w-ctegory">Web Development</span> /
                         <span class="w-date">2025</span>
                       </div>
+                      <div class="work-tech-tags">
+                        <span>Next.js</span><span>Prisma</span><span>Midtrans</span>
+                      </div>
                     </div>
                     <div class="col-sm-4">
                       <div class="w-like">
-                        <span class="ion-ios-plus-outline"></span>
+                        <span class="ri-arrow-right-up-line"></span>
                       </div>
                     </div>
                   </div>
@@ -448,11 +499,17 @@
             </div>
           </div>
           <!-- SmartChili -->
-          <div class="col-md-4">
+          <div class="col-md-4 scroll-reveal portfolio-item" data-category="ml">
             <div class="work-box">
               <a href="img/portfolio/smartchili-1.png" data-lightbox="gallery-smartchili" data-title="SmartChili - Sistem deteksi penyakit tanaman cabai berbasis computer vision terintegrasi IoT ESP32. Menggunakan YOLO, Laravel, dan ESP32.">
                 <div class="work-img">
                   <img src="img/portfolio/smartchili-1.png" alt="" class="img-fluid" />
+                  <div class="work-overlay">
+                    <div class="work-overlay-content">
+                      <i class="ri-eye-line"></i>
+                      <p>Lihat Detail</p>
+                    </div>
+                  </div>
                 </div>
                 <div class="work-content">
                   <div class="row">
@@ -462,10 +519,13 @@
                         <span class="w-ctegory">Machine Learning</span> /
                         <span class="w-date">2026</span>
                       </div>
+                      <div class="work-tech-tags">
+                        <span>YOLO</span><span>Laravel</span><span>ESP32</span>
+                      </div>
                     </div>
                     <div class="col-sm-4">
                       <div class="w-like">
-                        <span class="ion-ios-plus-outline"></span>
+                        <span class="ri-arrow-right-up-line"></span>
                       </div>
                     </div>
                   </div>
@@ -475,11 +535,17 @@
             </div>
           </div>
           <!-- Helmet Detection -->
-          <div class="col-md-4">
+          <div class="col-md-4 scroll-reveal portfolio-item" data-category="ml">
             <div class="work-box">
               <a href="img/portfolio/helmet-detection-1.png" data-lightbox="gallery-helmet" data-title="Helmet Detection - Aplikasi deteksi penggunaan helm berbasis object detection untuk monitoring keselamatan. Dibangun menggunakan YOLO dan Streamlit.">
                 <div class="work-img">
                   <img src="img/portfolio/helmet-detection-1.png" alt="" class="img-fluid" />
+                  <div class="work-overlay">
+                    <div class="work-overlay-content">
+                      <i class="ri-eye-line"></i>
+                      <p>Lihat Detail</p>
+                    </div>
+                  </div>
                 </div>
                 <div class="work-content">
                   <div class="row">
@@ -489,10 +555,13 @@
                         <span class="w-ctegory">Machine Learning</span> /
                         <span class="w-date">2025</span>
                       </div>
+                      <div class="work-tech-tags">
+                        <span>YOLO</span><span>Streamlit</span>
+                      </div>
                     </div>
                     <div class="col-sm-4">
                       <div class="w-like">
-                        <span class="ion-ios-plus-outline"></span>
+                        <span class="ri-arrow-right-up-line"></span>
                       </div>
                     </div>
                   </div>
@@ -502,11 +571,17 @@
             </div>
           </div>
           <!-- Text Summarization -->
-          <div class="col-md-4">
+          <div class="col-md-4 scroll-reveal portfolio-item" data-category="ml">
             <div class="work-box">
               <a href="img/portfolio/text-summarization-1.png" data-lightbox="gallery-textsum" data-title="Text Summarization - Aplikasi peringkasan teks otomatis menggunakan metode TextRank untuk menghasilkan ringkasan dari dokumen atau artikel. Dibangun menggunakan Streamlit.">
                 <div class="work-img">
                   <img src="img/portfolio/text-summarization-1.png" alt="" class="img-fluid" />
+                  <div class="work-overlay">
+                    <div class="work-overlay-content">
+                      <i class="ri-eye-line"></i>
+                      <p>Lihat Detail</p>
+                    </div>
+                  </div>
                 </div>
                 <div class="work-content">
                   <div class="row">
@@ -516,10 +591,13 @@
                         <span class="w-ctegory">Machine Learning</span> /
                         <span class="w-date">2023</span>
                       </div>
+                      <div class="work-tech-tags">
+                        <span>TextRank</span><span>Streamlit</span>
+                      </div>
                     </div>
                     <div class="col-sm-4">
                       <div class="w-like">
-                        <span class="ion-ios-plus-outline"></span>
+                        <span class="ri-arrow-right-up-line"></span>
                       </div>
                     </div>
                   </div>
@@ -542,39 +620,43 @@
             <div class="title-box text-center">
               <h3 class="title-a">Certifications</h3>
               <p class="subtitle-a">
-                Professional certifications and achievements.
+                Verified credentials and professional training.
               </p>
               <div class="line-mf"></div>
             </div>
           </div>
         </div>
         <div class="row justify-content-center">
-          <div class="col-6 col-md-3 mb-4">
-            <div class="card">
+          <div class="col-6 col-md-3 mb-4 scroll-reveal">
+            <div class="card cert-card">
               <div class="cert-img-wrapper">
                 <img src="img/certificates/Sertifikat_page-0004.jpg" alt="Bangkit Academy - Machine Learning" />
               </div>
+              <div class="cert-label">Bangkit Academy</div>
             </div>
           </div>
-          <div class="col-6 col-md-3 mb-4">
-            <div class="card">
+          <div class="col-6 col-md-3 mb-4 scroll-reveal">
+            <div class="card cert-card">
               <div class="cert-img-wrapper">
                 <img src="img/certificates/Sertifikat_page-0006.jpg" alt="IT Specialist - Python" />
               </div>
+              <div class="cert-label">IT Specialist - Python</div>
             </div>
           </div>
-          <div class="col-6 col-md-3 mb-4">
-            <div class="card">
+          <div class="col-6 col-md-3 mb-4 scroll-reveal">
+            <div class="card cert-card">
               <div class="cert-img-wrapper">
                 <img src="img/certificates/Sertifikat_page-0007.jpg" alt="Microsoft Office Specialist - Excel 2019 Associate" />
               </div>
+              <div class="cert-label">MOS Excel 2019</div>
             </div>
           </div>
-          <div class="col-6 col-md-3 mb-4">
-            <div class="card">
+          <div class="col-6 col-md-3 mb-4 scroll-reveal">
+            <div class="card cert-card">
               <div class="cert-img-wrapper">
                 <img src="img/certificates/Sertifikat_page-0008.jpg" alt="Certificate in Agile Scrum Fundamentals" />
               </div>
+              <div class="cert-label">Agile Scrum</div>
             </div>
           </div>
         </div>
@@ -596,7 +678,7 @@
                 <div class="row">
                   <div class="col-md-6">
                     <div class="title-box-2">
-                      <h5 class="title-left">Send Message Us</h5>
+                      <h5 class="title-left">Send Me a Message</h5>
                     </div>
                     <div>
                       <form
@@ -683,22 +765,21 @@
                     </div>
                     <div class="more-info">
                       <p class="lead">
-                        Feel free to reach out if you have any questions or
-                        would like to discuss potential collaborations. I am
-                        open to freelance projects, full-time opportunities,
-                        and interesting technical challenges.
+                        Have a project in mind or want to collaborate?
+                        I'm open to freelance work, full-time opportunities,
+                        and interesting technical challenges. Let's talk.
                       </p>
                       <ul class="list-ico">
                         <li>
-                          <span class="ion-ios-location"></span> Kerinci, Jambi
+                          <span class="ri-map-pin-line"></span> Kerinci, Jambi
                           37152, Indonesia
                         </li>
                         <li>
-                          <span class="ion-ios-telephone"></span> +62
+                          <span class="ri-phone-line"></span> +62
                           812-7193-112
                         </li>
                         <li>
-                          <span class="ion-email"></span>
+                          <span class="ri-mail-line"></span>
                           alfadlirputra@gmail.com
                         </li>
                       </ul>
@@ -708,13 +789,13 @@
                         <li>
                           <a href="https://www.linkedin.com/in/alfadlirputra/"
                             ><span class="ico-circle"
-                              ><i class="ion-social-linkedin"></i></span
+                              ><i class="ri-linkedin-fill"></i></span
                           ></a>
                         </li>
                         <li>
                           <a href="https://github.com/AlfadliRPutra"
                             ><span class="ico-circle"
-                              ><i class="ion-social-github"></i></span
+                              ><i class="ri-github-fill"></i></span
                           ></a>
                         </li>
                         <!-- <li>
@@ -742,15 +823,16 @@
         <div class="container">
           <div class="row">
             <div class="col-sm-12">
-              <!-- <div class="copyright-box">
-                <p class="copyright">
-                 
-                </p>
-                <div class="credits">
-                  Designed by
-                  <a href="https://bootstrapmade.com/">BootstrapMade</a>
+              <div class="copyright-box">
+                <div class="footer-socials mb-3">
+                  <a href="https://www.linkedin.com/in/alfadlirputra/" target="_blank"><i class="ri-linkedin-fill"></i></a>
+                  <a href="https://github.com/AlfadliRPutra" target="_blank"><i class="ri-github-fill"></i></a>
                 </div>
-              </div> -->
+                <p class="copyright">
+                  &copy; 2025 Alfadli Rahmat Putra. All rights reserved.
+                </p>
+                <p class="footer-tagline">Crafted with code, curiosity, and coffee.</p>
+              </div>
             </div>
           </div>
         </div>
@@ -758,7 +840,7 @@
     </section>
     <!--/ Section Contact-footer End /-->
 
-    <a href="#" class="back-to-top"><i class="fa fa-chevron-up"></i></a>
+    <a href="#" class="back-to-top"><i class="ri-arrow-up-line"></i></a>
     <div id="preloader"></div>
 
     <!-- JavaScript Libraries -->
@@ -777,5 +859,7 @@
 
     <!-- Template Main Javascript File -->
     <script src="js/main.js"></script>
+    <!-- Enhancements -->
+    <script src="js/enhancements.js"></script>
   </body>
 </html>
