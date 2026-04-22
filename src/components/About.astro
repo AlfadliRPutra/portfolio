@@ -1,0 +1,206 @@
+---
+import { Image } from 'astro:assets';
+import profile from '../assets/profile.jpg';
+
+const info = [
+  { label: 'Name', value: 'Alfadli Rahmat Putra', icon: 'user' },
+  { label: 'Role', value: 'Junior Web Developer', icon: 'code' },
+  { label: 'Email', value: 'alfadlirputra@gmail.com', icon: 'mail' },
+  { label: 'Phone', value: '+62 812-7193-112', icon: 'phone' },
+];
+
+const stack = [
+  { name: 'Laravel', color: 'from-red-500 to-orange-500' },
+  { name: 'Next.js', color: 'from-slate-400 to-slate-200' },
+  { name: 'Astro', color: 'from-orange-500 to-pink-500' },
+  { name: 'Python', color: 'from-yellow-400 to-blue-500' },
+  { name: 'PostgreSQL', color: 'from-sky-500 to-indigo-600' },
+  { name: 'MySQL', color: 'from-blue-400 to-cyan-500' },
+  { name: 'Prisma', color: 'from-emerald-400 to-teal-500' },
+  { name: 'TensorFlow', color: 'from-orange-400 to-amber-500' },
+  { name: 'YOLO', color: 'from-fuchsia-500 to-purple-600' },
+  { name: 'Streamlit', color: 'from-red-400 to-pink-500' },
+  { name: 'Three.js', color: 'from-zinc-400 to-zinc-200' },
+  { name: 'Tailwind', color: 'from-cyan-400 to-sky-500' },
+];
+
+const badges = [
+  {
+    href: 'https://www.credly.com/badges/32b0c9b1-b98f-4d3a-be34-27e01d68c0ce',
+    img: 'https://images.credly.com/size/80x80/images/3c4602d8-832e-4a24-b42d-00359ce746f7/ITS-Badges_Python_1200px.png',
+    title: 'IT Specialist - Python',
+  },
+  {
+    href: 'https://www.credly.com/badges/778c0751-5825-4d48-9fb8-c4d57648f1f2',
+    img: 'https://images.credly.com/size/100x100/images/9d2bcbe6-519f-4ed0-ad34-aca077421568/MOS_Excel.png',
+    title: 'MOS Excel Associate',
+  },
+  {
+    href: 'https://www.credly.com/badges/2d178f96-c604-44c9-a998-43cea778329b',
+    img: 'https://images.credly.com/size/100x100/images/d41de2b7-cbc2-47ec-bcf1-ebecbe83872f/GCC_badge_DA_1000x1000.png',
+    title: 'Google Data Analytics',
+  },
+];
+---
+
+<section id="about" class="section">
+  <div class="container-mx">
+    <div class="grid lg:grid-cols-2 gap-8 sm:gap-10 lg:gap-16 items-start">
+      <!-- Left: profile + info -->
+      <div class="reveal">
+        <div class="glass-card p-5 sm:p-6 md:p-8">
+          <div class="flex flex-col sm:flex-row gap-5 sm:gap-6 items-center sm:items-start text-center sm:text-left">
+            <div class="relative shrink-0">
+              <div class="absolute -inset-1 rounded-2xl bg-gradient-to-br from-brand-500 via-accent-cyan to-accent-pink blur-md opacity-70"></div>
+              <Image
+                src={profile}
+                alt="Alfadli Rahmat Putra"
+                width={360}
+                height={360}
+                quality={85}
+                format="webp"
+                class="relative w-28 h-28 sm:w-32 sm:h-32 md:w-36 md:h-36 rounded-2xl object-cover border border-white/10"
+                loading="lazy"
+              />
+              <span class="absolute -bottom-1 -right-1 w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-emerald-400 border-4 border-ink-900"></span>
+            </div>
+
+            <div class="flex-1 space-y-3 w-full">
+              {info.map((item) => (
+                <div class="flex items-center gap-3 text-sm min-w-0">
+                  <span class="shrink-0 w-9 h-9 rounded-lg bg-gradient-to-br from-brand-500/20 to-accent-cyan/20 border border-white/10 grid place-items-center text-brand-300">
+                    {item.icon === 'user' && (
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2"/></svg>
+                    )}
+                    {item.icon === 'code' && (
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m18 16 4-4-4-4M6 8l-4 4 4 4M14.5 4l-5 16"/></svg>
+                    )}
+                    {item.icon === 'mail' && (
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m2 7 10 7 10-7"/></svg>
+                    )}
+                    {item.icon === 'phone' && (
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13 1 .37 1.97.72 2.9a2 2 0 0 1-.45 2.11L8.09 10.09a16 16 0 0 0 6 6l1.36-1.36a2 2 0 0 1 2.11-.45c.93.35 1.9.59 2.9.72A2 2 0 0 1 22 16.92Z"/></svg>
+                    )}
+                  </span>
+                  <div class="min-w-0 text-left">
+                    <div class="text-[11px] uppercase tracking-widest text-slate-500 font-mono">{item.label}</div>
+                    <div class="text-slate-200 text-sm truncate">{item.value}</div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <!-- Tech stack -->
+          <div class="mt-8 pt-6 border-t border-white/10">
+            <div class="flex items-center gap-2 mb-4">
+              <span class="font-mono text-xs text-slate-500">// tech_stack</span>
+              <div class="flex-1 h-px bg-gradient-to-r from-white/10 to-transparent"></div>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              {stack.map((t) => (
+                <span class={`relative group px-3 py-1.5 text-xs rounded-lg border border-white/10 bg-white/[0.03] text-slate-200 hover:border-white/30 transition overflow-hidden`}>
+                  <span class={`absolute inset-0 opacity-0 group-hover:opacity-100 transition bg-gradient-to-r ${t.color} mix-blend-overlay`}></span>
+                  <span class="relative">{t.name}</span>
+                </span>
+              ))}
+            </div>
+          </div>
+
+          <!-- Badges -->
+          <div class="mt-6 pt-6 border-t border-white/10">
+            <div class="flex items-center gap-2 mb-4">
+              <span class="font-mono text-xs text-slate-500">// credentials</span>
+              <div class="flex-1 h-px bg-gradient-to-r from-white/10 to-transparent"></div>
+            </div>
+            <div class="flex items-center gap-4">
+              {badges.map((b) => (
+                <a href={b.href} target="_blank" rel="noopener" title={b.title} class="relative group">
+                  <div class="absolute -inset-1 rounded-full bg-gradient-to-br from-brand-500 to-accent-cyan opacity-0 group-hover:opacity-40 blur transition"></div>
+                  <Image
+                    src={b.img}
+                    alt={b.title}
+                    width={112}
+                    height={112}
+                    quality={90}
+                    format="webp"
+                    loading="lazy"
+                    class="relative w-14 h-14 object-contain transition group-hover:scale-110"
+                  />
+                </a>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: about copy -->
+      <div class="reveal space-y-6">
+        <div>
+          <div class="flex items-center gap-3 mb-4">
+            <span class="font-mono text-sm text-brand-400">01.</span>
+            <h2 class="font-display text-3xl sm:text-4xl md:text-5xl font-bold">
+              About <span class="gradient-text">me</span>
+            </h2>
+          </div>
+          <div class="h-1 w-20 sm:w-24 bg-gradient-to-r from-brand-500 via-accent-cyan to-accent-pink rounded-full mb-5 sm:mb-6"></div>
+        </div>
+
+        <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
+          I'm a web developer who turns operational needs into
+          <span class="text-white font-medium">practical web-based solutions</span> — from
+          ERP modules and LMS platforms to company profiles and accounting systems.
+          I focus on building things that are stable, functional, and actually useful in
+          day-to-day workflows.
+        </p>
+
+        <p class="text-slate-400 text-sm sm:text-base leading-relaxed">
+          With formal training in Python, Excel, and project management through
+          <span class="text-brand-300 font-medium">Bangkit Academy</span>
+          (by Google, GoTo & Traveloka), I bring a structured approach to problem-solving
+          and delivery. I pick up new tools quickly and work through projects with clarity
+          and realistic planning.
+        </p>
+
+        <!-- Quick highlights (non-numeric, no duplication with Stats section) -->
+        <ul class="grid sm:grid-cols-2 gap-3 pt-2">
+          <li class="flex items-start gap-3 glass-card p-4">
+            <span class="mt-0.5 w-6 h-6 rounded-md bg-emerald-500/20 text-emerald-300 grid place-items-center shrink-0">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m5 13 4 4L19 7"/></svg>
+            </span>
+            <span class="text-sm text-slate-300">Delivered ERP & LMS systems in production.</span>
+          </li>
+          <li class="flex items-start gap-3 glass-card p-4">
+            <span class="mt-0.5 w-6 h-6 rounded-md bg-sky-500/20 text-sky-300 grid place-items-center shrink-0">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m5 13 4 4L19 7"/></svg>
+            </span>
+            <span class="text-sm text-slate-300">Bangkit Academy graduate (Google, GoTo, Traveloka).</span>
+          </li>
+          <li class="flex items-start gap-3 glass-card p-4">
+            <span class="mt-0.5 w-6 h-6 rounded-md bg-fuchsia-500/20 text-fuchsia-300 grid place-items-center shrink-0">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m5 13 4 4L19 7"/></svg>
+            </span>
+            <span class="text-sm text-slate-300">Computer vision + IoT (YOLO, ESP32).</span>
+          </li>
+          <li class="flex items-start gap-3 glass-card p-4">
+            <span class="mt-0.5 w-6 h-6 rounded-md bg-amber-500/20 text-amber-300 grid place-items-center shrink-0">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m5 13 4 4L19 7"/></svg>
+            </span>
+            <span class="text-sm text-slate-300">IT Specialist — Python · MOS Excel · Agile.</span>
+          </li>
+        </ul>
+
+        <div class="pt-4 flex flex-wrap gap-3">
+          <a href="https://github.com/AlfadliRPutra" target="_blank" rel="noopener" class="btn-outline text-sm">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.38 7.86 10.9.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.18 1.18a11 11 0 0 1 2.9-.39c.98 0 1.97.13 2.9.39 2.2-1.49 3.17-1.18 3.17-1.18.62 1.58.23 2.75.11 3.04.74.81 1.18 1.83 1.18 3.09 0 4.42-2.69 5.38-5.25 5.67.41.35.78 1.05.78 2.12v3.14c0 .31.21.67.8.56C20.22 21.38 23.5 17.08 23.5 12 23.5 5.65 18.35.5 12 .5Z"/></svg>
+            GitHub
+          </a>
+          <a href="https://www.linkedin.com/in/alfadlirputra/" target="_blank" rel="noopener" class="btn-outline text-sm">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.99 0 1.78-.77 1.78-1.72V1.72C24 .77 23.21 0 22.22 0Z"/></svg>
+            LinkedIn
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

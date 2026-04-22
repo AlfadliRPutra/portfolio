@@ -1,0 +1,174 @@
+---
+import ThemeToggle from './ThemeToggle.astro';
+
+const navItems = [
+  { href: '#home', label: 'Home' },
+  { href: '#about', label: 'About' },
+  { href: '#services', label: 'What I Do' },
+  { href: '#work', label: 'Work' },
+  { href: '#certifications', label: 'Certs' },
+  { href: '#contact', label: 'Contact' },
+];
+---
+
+<header
+  id="mainNav"
+  class="fixed top-0 inset-x-0 z-50 transition-all duration-500"
+>
+  <div class="container-mx px-4 sm:px-6 md:px-10 py-3 sm:py-4">
+    <nav
+      class="glass-card flex items-center justify-between px-3 sm:px-4 md:px-6 py-2.5 sm:py-3 rounded-2xl gap-2"
+    >
+      <a href="#home" class="group flex items-center gap-2 font-display font-bold min-w-0">
+        <span
+          class="relative shrink-0 w-8 h-8 rounded-lg bg-gradient-to-br from-brand-500 to-accent-cyan grid place-items-center shadow-glow"
+        >
+          <span class="text-white text-xs font-black">AF</span>
+          <span class="absolute inset-0 rounded-lg ring-2 ring-brand-400/40 group-hover:ring-brand-300 transition"></span>
+        </span>
+        <span class="hidden sm:inline gradient-text tracking-tight truncate">alfadli.dev</span>
+      </a>
+
+      <ul class="hidden md:flex items-center gap-1">
+        {navItems.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              class="nav-link relative px-3 py-2 text-sm text-slate-300 hover:text-white transition-colors rounded-lg"
+            >
+              {item.label}
+              <span class="absolute inset-x-3 -bottom-0.5 h-px bg-gradient-to-r from-brand-400 to-accent-cyan scale-x-0 origin-left transition-transform duration-300 nav-underline"></span>
+            </a>
+          </li>
+        ))}
+      </ul>
+
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <ThemeToggle />
+        <a
+          href="#contact"
+          class="hidden md:inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-sm font-medium bg-gradient-to-r from-brand-600 to-accent-cyan text-white shadow-glow hover:scale-[1.03] transition"
+        >
+          Hire me
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+        </a>
+        <button
+          id="navToggle"
+          class="md:hidden w-10 h-10 grid place-items-center rounded-lg border border-white/10 bg-white/5 relative"
+          aria-label="Toggle menu"
+          aria-expanded="false"
+        >
+          <svg class="nav-icon-open" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+          <svg class="nav-icon-close hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile menu -->
+    <div
+      id="mobileMenu"
+      class="md:hidden overflow-hidden max-h-0 transition-[max-height] duration-500"
+    >
+      <div class="glass-card mt-2 rounded-2xl p-2">
+        <ul class="flex flex-col">
+          {navItems.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                class="mobile-link flex items-center justify-between px-4 py-3 rounded-lg text-slate-300 hover:text-white hover:bg-white/5 active:bg-white/10 min-h-[44px]"
+              >
+                <span>{item.label}</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" class="text-slate-500"><path d="m9 18 6-6-6-6"/></svg>
+              </a>
+            </li>
+          ))}
+          <li class="mt-1 pt-2 border-t border-white/10">
+            <a
+              href="#contact"
+              class="mobile-link flex items-center justify-center gap-1.5 px-4 py-3 rounded-lg bg-gradient-to-r from-brand-600 to-accent-cyan text-white text-sm font-medium min-h-[44px]"
+            >
+              Hire me
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</header>
+
+<script is:inline>
+  (() => {
+    // Shrink on scroll
+    const nav = document.getElementById('mainNav');
+    const onNavScroll = () => {
+      if (window.scrollY > 40) nav.classList.add('scrolled');
+      else nav.classList.remove('scrolled');
+    };
+    onNavScroll();
+    window.addEventListener('scroll', onNavScroll, { passive: true });
+
+    // Mobile toggle
+    const toggle = document.getElementById('navToggle');
+    const menu = document.getElementById('mobileMenu');
+    const iconOpen = toggle?.querySelector('.nav-icon-open');
+    const iconClose = toggle?.querySelector('.nav-icon-close');
+    let open = false;
+    const sync = () => {
+      menu.style.maxHeight = open ? menu.scrollHeight + 'px' : '0px';
+      toggle?.setAttribute('aria-expanded', open ? 'true' : 'false');
+      iconOpen?.classList.toggle('hidden', open);
+      iconClose?.classList.toggle('hidden', !open);
+      document.body.style.overflow = open ? 'hidden' : '';
+    };
+    toggle?.addEventListener('click', () => {
+      open = !open;
+      sync();
+    });
+    document.querySelectorAll('.mobile-link').forEach((l) =>
+      l.addEventListener('click', () => {
+        open = false;
+        sync();
+      })
+    );
+    window.addEventListener('resize', () => {
+      if (window.innerWidth >= 768 && open) {
+        open = false;
+        sync();
+      }
+    });
+
+    // Section highlight
+    const links = Array.from(document.querySelectorAll('.nav-link'));
+    const sections = links
+      .map((l) => document.querySelector(l.getAttribute('href')))
+      .filter(Boolean);
+    const spyObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            const id = '#' + e.target.id;
+            links.forEach((l) => {
+              const active = l.getAttribute('href') === id;
+              l.classList.toggle('text-white', active);
+              const underline = l.querySelector('.nav-underline');
+              if (underline) underline.style.transform = active ? 'scaleX(1)' : 'scaleX(0)';
+            });
+          }
+        });
+      },
+      { rootMargin: '-40% 0px -55% 0px' }
+    );
+    sections.forEach((s) => spyObserver.observe(s));
+  })();
+</script>
+
+<style>
+  #mainNav.scrolled nav {
+    background: rgba(10, 10, 31, 0.7);
+    backdrop-filter: blur(20px);
+  }
+  .nav-link:hover .nav-underline {
+    transform: scaleX(1);
+  }
+</style>

@@ -1,0 +1,86 @@
+---
+import { Image } from 'astro:assets';
+import cert4 from '../assets/certificates/Sertifikat_page-0004.jpg';
+import cert6 from '../assets/certificates/Sertifikat_page-0006.jpg';
+import cert7 from '../assets/certificates/Sertifikat_page-0007.jpg';
+import cert8 from '../assets/certificates/Sertifikat_page-0008.jpg';
+
+const certs = [
+  {
+    img: cert4,
+    title: 'Bangkit Academy',
+    subtitle: 'Machine Learning Cohort',
+    org: 'Google, GoTo, Traveloka',
+    year: '2023',
+  },
+  {
+    img: cert6,
+    title: 'IT Specialist — Python',
+    subtitle: 'Certiport',
+    org: 'Pearson',
+    year: '2024',
+  },
+  {
+    img: cert7,
+    title: 'MOS Excel 2019',
+    subtitle: 'Office Associate',
+    org: 'Microsoft',
+    year: '2023',
+  },
+  {
+    img: cert8,
+    title: 'Agile Scrum',
+    subtitle: 'Fundamentals Certificate',
+    org: 'Advisera',
+    year: '2024',
+  },
+];
+---
+
+<section id="certifications" class="section">
+  <div class="container-mx">
+    <div class="text-center mb-8 sm:mb-10 md:mb-12 reveal">
+      <div class="inline-flex items-center gap-3 mb-4">
+        <span class="font-mono text-sm text-brand-400">04.</span>
+        <span class="h-px w-10 bg-brand-400"></span>
+        <span class="font-mono text-xs uppercase tracking-widest text-slate-400">credentials</span>
+      </div>
+      <h2 class="font-display text-3xl sm:text-4xl md:text-6xl font-bold mb-3 sm:mb-4">
+        Certifications &amp; <span class="gradient-text">Badges</span>
+      </h2>
+      <p class="text-slate-400 text-sm sm:text-base max-w-2xl mx-auto px-2">
+        Verified credentials and professional training completed.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 md:gap-5">
+      {certs.map((c, i) => (
+        <div class="reveal group relative" style={`transition-delay:${i * 80}ms`}>
+          <div class="glass-card overflow-hidden h-full transition-all duration-500 hover:-translate-y-1 hover:border-white/25">
+            <div class="relative aspect-[4/3] overflow-hidden bg-ink-900">
+              <Image
+                src={c.img}
+                alt={c.title}
+                width={640}
+                height={480}
+                quality={80}
+                format="webp"
+                loading="lazy"
+                class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-ink-950/90 via-ink-950/10 to-transparent"></div>
+              <span class="absolute top-3 right-3 text-[10px] font-mono text-slate-300 bg-white/10 border border-white/15 rounded px-2 py-1 backdrop-blur-md">
+                {c.year}
+              </span>
+            </div>
+            <div class="p-3 sm:p-4">
+              <h3 class="font-display font-bold text-sm sm:text-base leading-tight">{c.title}</h3>
+              <p class="text-[11px] sm:text-xs text-slate-400 mt-1 leading-snug">{c.subtitle}</p>
+              <p class="text-[10px] sm:text-[11px] text-slate-500 mt-1.5 sm:mt-2 font-mono uppercase tracking-wider line-clamp-1">{c.org}</p>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
